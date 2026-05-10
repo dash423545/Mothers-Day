@@ -1,0 +1,31 @@
+{
+  "name": "Mystical Mother's Day asset pack",
+  "assets": [
+    {
+      "file": "assets/phoenix-petal-ritual.svg",
+      "type": "SVG/SMIL",
+      "purpose": "Blender-style phoenix intro replacement"
+    },
+    {
+      "file": "assets/aurora-infinity-portal.svg",
+      "type": "SVG/SMIL",
+      "purpose": "Aurora infinity portal"
+    },
+    {
+      "file": "assets/living-flower-orb.svg",
+      "type": "SVG/SMIL",
+      "purpose": "Living flower/butterfly garden layer"
+    },
+    {
+      "file": "assets/celestial-heart-shrine.svg",
+      "type": "SVG/SMIL",
+      "purpose": "Celestial final shrine"
+    },
+    {
+      "file": "assets/lottie-sparkle-transition.json",
+      "type": "Lottie JSON",
+      "purpose": "Sparkle transition asset"
+    }
+  ],
+  "note": "Standalone local vector/Lottie assets; no external libraries required for the SVG animations."
+}

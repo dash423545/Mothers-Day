@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-label="Living magical flower garden animation">
+  <defs>
+    <radialGradient id="orb" cx="50%" cy="55%" r="58%"><stop offset="0%" stop-color="#fff8ca" stop-opacity=".8"/><stop offset="45%" stop-color="#ff9fc2" stop-opacity=".32"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8ffb5"/><stop offset="1" stop-color="#20894c"/></linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <g id="flower"><line x1="0" y1="80" x2="0" y2="0" stroke="url(#stem)" stroke-width="8" stroke-linecap="round"/><g filter="url(#glow)"><circle cx="0" cy="0" r="12" fill="#ffe880"/><ellipse cx="0" cy="-24" rx="12" ry="24" fill="#ffd1df"/><ellipse cx="0" cy="24" rx="12" ry="24" fill="#ff8db9"/><ellipse cx="24" cy="0" rx="24" ry="12" fill="#ffc2d8"/><ellipse cx="-24" cy="0" rx="24" ry="12" fill="#fff0a8"/></g></g>
+  </defs>
+  <rect width="1100" height="520" fill="transparent"/>
+  <ellipse cx="550" cy="345" rx="470" ry="190" fill="url(#orb)"><animate attributeName="opacity" values=".45;.9;.45" dur="7s" repeatCount="indefinite"/></ellipse>
+  <path d="M105 445 C260 310, 340 455, 520 355 S800 280, 1010 420" fill="none" stroke="#b7ffb0" stroke-width="7" stroke-linecap="round" opacity=".35"><animate attributeName="d" dur="9s" repeatCount="indefinite" values="M105 445 C260 310, 340 455, 520 355 S800 280, 1010 420;M105 420 C265 365, 355 420, 520 330 S795 340, 1010 400;M105 445 C260 310, 340 455, 520 355 S800 280, 1010 420"/></path>
+  <g>
+    <use href="#flower" x="155" y="415"><animateTransform attributeName="transform" type="translate" values="0 70;0 0;0 0" dur="2.7s" repeatCount="indefinite"/></use>
+    <use href="#flower" x="310" y="405" transform="scale(1.12)"><animateTransform attributeName="transform" type="translate" values="0 80;0 0;0 0" dur="3.1s" repeatCount="indefinite"/></use>
+    <use href="#flower" x="525" y="410" transform="scale(1.25)"><animateTransform attributeName="transform" type="translate" values="0 90;0 0;0 0" dur="3.4s" repeatCount="indefinite"/></use>
+    <use href="#flower" x="720" y="405" transform="scale(1.08)"><animateTransform attributeName="transform" type="translate" values="0 80;0 0;0 0" dur="3.0s" repeatCount="indefinite"/></use>
+    <use href="#flower" x="905" y="420"><animateTransform attributeName="transform" type="translate" values="0 75;0 0;0 0" dur="3.3s" repeatCount="indefinite"/></use>
+  </g>
+  <g filter="url(#glow)" opacity=".9">
+    <path d="M210 160 C232 132, 260 132, 282 160 C252 148, 240 148, 210 160Z" fill="#fff2a8"><animateTransform attributeName="transform" type="translate" values="0 0; 55 -25; 0 0" dur="6s" repeatCount="indefinite"/></path>
+    <path d="M795 145 C818 120, 845 120, 868 145 C840 136, 820 136, 795 145Z" fill="#b8f6ff"><animateTransform attributeName="transform" type="translate" values="0 0; -50 -20; 0 0" dur="6.5s" repeatCount="indefinite"/></path>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Mystical petal phoenix animation">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="47%" r="58%">
+      <stop offset="0%" stop-color="#fff6df" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#ff8db9" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#7c5cff" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wing" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff3f8d" stop-opacity="0.05"/>
+      <stop offset="0.5" stop-color="#ffd890" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#ff5fa0" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.32" stop-color="#fff1a8"/>
+      <stop offset="0.72" stop-color="#ff5fa0"/>
+      <stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 1  0 0.48 0 0 0.42  0 0 0.8 0 0.9  0 0 0 1 0" result="color"/>
+      <feMerge><feMergeNode in="color"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <g id="petal"><path d="M0,-18 C14,-8 14,11 0,20 C-14,11 -14,-8 0,-18Z" fill="#ffc4d9" opacity="0.82"/></g>
+  </defs>
+  <rect width="1200" height="720" fill="transparent"/>
+  <circle cx="600" cy="350" r="360" fill="url(#bgGlow)">
+    <animate attributeName="r" values="310;380;310" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.58;0.95;0.58" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <g filter="url(#glow)" transform="translate(600 360)">
+    <path d="M-15,-30 C-210,-135 -325,-35 -470,90 C-280,58 -170,130 -38,35Z" fill="url(#wing)" opacity=".88">
+      <animate attributeName="d" dur="4.8s" repeatCount="indefinite" values="M-15,-30 C-210,-135 -325,-35 -470,90 C-280,58 -170,130 -38,35Z;M-15,-50 C-230,-190 -360,-62 -500,112 C-285,38 -180,115 -38,28Z;M-15,-30 C-210,-135 -325,-35 -470,90 C-280,58 -170,130 -38,35Z"/>
+    </path>
+    <path d="M15,-30 C210,-135 325,-35 470,90 C280,58 170,130 38,35Z" fill="url(#wing)" opacity=".88">
+      <animate attributeName="d" dur="4.8s" repeatCount="indefinite" values="M15,-30 C210,-135 325,-35 470,90 C280,58 170,130 38,35Z;M15,-50 C230,-190 360,-62 500,112 C285,38 180,115 38,28Z;M15,-30 C210,-135 325,-35 470,90 C280,58 170,130 38,35Z"/>
+    </path>
+    <path d="M0,-150 C75,-55 65,55 0,170 C-65,55 -75,-55 0,-150Z" fill="url(#flame)" opacity=".95"/>
+    <path d="M0,-178 C24,-130 55,-120 92,-118 C45,-95 38,-63 35,-30 C12,-70 -12,-70 -35,-30 C-38,-63 -45,-95 -92,-118 C-55,-120 -24,-130 0,-178Z" fill="#fff4c7" opacity=".9"/>
+    <path d="M0,110 C-55,220 -110,282 -180,330 C-72,292 -32,245 0,168 C32,245 72,292 180,330 C110,282 55,220 0,110Z" fill="#ff77aa" opacity=".64"/>
+  </g>
+  <g filter="url(#glow)">
+    <use href="#petal" x="135" y="605"><animateTransform attributeName="transform" type="translate" values="0,0; 70,-350; 0,0" dur="10s" repeatCount="indefinite"/><animateTransform additive="sum" attributeName="transform" type="rotate" values="0 135 605; 220 135 605; 360 135 605" dur="10s" repeatCount="indefinite"/></use>
+    <use href="#petal" x="1040" y="590"><animateTransform attributeName="transform" type="translate" values="0,0; -85,-340; 0,0" dur="11s" repeatCount="indefinite"/><animateTransform additive="sum" attributeName="transform" type="rotate" values="0 1040 590; -260 1040 590; -360 1040 590" dur="11s" repeatCount="indefinite"/></use>
+    <use href="#petal" x="290" y="650"><animateTransform attributeName="transform" type="translate" values="0,0; 140,-430; 0,0" dur="12s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="12s" repeatCount="indefinite"/></use>
+    <use href="#petal" x="880" y="650"><animateTransform attributeName="transform" type="translate" values="0,0; -130,-435; 0,0" dur="12.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="12.5s" repeatCount="indefinite"/></use>
+  </g>
+</svg>

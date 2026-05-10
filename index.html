@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="A beautiful interactive Mother's Day website built with family memories." name="description"/>
+<title>Happy Mother's Day</title>
+<link as="image" href="assets/photo-03.jpg" rel="preload"/>
+<link as="image" href="assets/photo-04.jpg" rel="preload"/>
+<link as="image" href="assets/photo-06.jpg" rel="preload"/>
+<link href="style.css" rel="stylesheet"/>
+<link as="image" href="assets/phoenix-petal-ritual.svg" rel="preload"/>
+<link as="image" href="assets/aurora-infinity-portal.svg" rel="preload"/>
+<link as="image" href="assets/living-flower-orb.svg" rel="preload"/>
+<link as="image" href="assets/celestial-heart-shrine.svg" rel="preload"/>
+<link as="video" href="assets/mom-orbit-cinema.mp4" rel="preload" type="video/mp4"/>
+<link as="fetch" crossorigin="anonymous" href="shader.frag" rel="preload"/>
+<link as="fetch" crossorigin="anonymous" href="assets/lottie-sparkle-transition.json" rel="preload"/>
+</head>
+<body>
+<div aria-hidden="true" class="ambient">
+<span class="ambient__orb ambient__orb--one"></span>
+<span class="ambient__orb ambient__orb--two"></span>
+<span class="ambient__orb ambient__orb--three"></span>
+<span class="ambient__grain"></span>
+</div>
+<canvas aria-hidden="true" id="petalCanvas"></canvas>
+<canvas aria-hidden="true" class="glsl-canvas glsl-canvas--page" data-glsl-mode="0" data-glsl-shader="" id="glslNebulaCanvas"></canvas>
+<div aria-hidden="true" class="cursor-dot" id="cursorDot"></div>
+<div aria-hidden="true" class="cursor-ring" id="cursorRing"></div>
+<div aria-label="Mother's Day opening screen" class="intro intro--mythic" id="intro" role="dialog">
+<div class="intro__glow"></div>
+<div aria-hidden="true" class="phoenix-intro">
+<div class="phoenix-intro__halo"></div>
+<div class="phoenix-intro__body"></div>
+<div class="phoenix-intro__wing phoenix-intro__wing--left"></div>
+<div class="phoenix-intro__wing phoenix-intro__wing--right"></div>
+<div class="phoenix-intro__tail"><i></i><i></i><i></i><i></i></div>
+<div class="phoenix-intro__sparks"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<div aria-hidden="true" class="intro__curtain intro__curtain--left"></div>
+<div aria-hidden="true" class="intro__curtain intro__curtain--right"></div>
+<div aria-hidden="true" class="intro__flowers">
+<span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<object aria-hidden="true" class="mythic-visual mythic-phoenix-asset" data="assets/phoenix-petal-ritual.svg" tabindex="-1" type="image/svg+xml"></object>
+<div class="intro__card intro__card--film">
+<p class="eyebrow">Mother’s Day film</p>
+<h1>For Mum.</h1>
+<div aria-hidden="true" class="intro-gem"><span></span><span></span><span></span></div>
+<p class="intro__text">A soft little film made from flowers, family moments, and love.</p>
+<button class="btn btn--primary magnetic" id="startExperience" type="button">Begin</button>
+</div>
+</div>
+<div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
+<header class="site-header" id="siteHeader">
+<a aria-label="Go to home section" class="brand magnetic" href="#home">
+<span class="brand__mark">♡</span>
+<span class="brand__text">For Mum</span>
+</a>
+<nav aria-label="Primary navigation" class="nav">
+<a href="#memories">Memories</a>
+<a href="#gallery">Gallery</a>
+<a href="#mum-museum">Museum</a>
+<a href="#memory-universe">Mum’s World</a>
+<a href="#mom-orbit">MOM Orbit</a>
+<a href="#shader-realm">Photo Magic</a>
+<a href="#memory-room">Memory Room</a>
+<a href="#photo-galaxy">Photo Orbit</a>
+<a href="#aurora-portal">Portal</a>
+<a href="#flower-garden">Garden</a>
+<a href="#photo-orbit">3D Photos</a>
+<a href="#letter">Letter</a>
+<a href="#bouquet">Bouquet</a>
+<a href="#final-gift">Gift</a>
+<a href="#mum-awards">Awards</a>
+<a href="#secret-unlock">Secret</a>
+<a href="#finale">Finale</a>
+</nav>
+<div class="header-actions">
+<button aria-label="Change theme" class="icon-btn magnetic" id="themeToggle" type="button">✦</button>
+<button aria-label="Pause animations" class="icon-btn magnetic" id="pauseMotion" type="button">Ⅱ</button>
+</div>
+</header>
+<main id="home">
+<section class="hero section" data-section="hero">
+<div aria-hidden="true" class="hero__backdrop">
+<div class="orb orb--one"></div>
+<div class="orb orb--two"></div>
+<div class="orb orb--three"></div>
+</div>
+<div class="hero__content reveal">
+<p class="eyebrow">Mother’s Day 2026</p>
+<h2>To the heart of our family.</h2>
+<p class="hero__lead">A softer, more visual little journey through photos, flowers, and the moments that feel most like home.</p>
+<div class="hero__actions">
+<a class="btn btn--primary magnetic" href="#mom-orbit">Start the journey</a>
+<button class="btn btn--ghost magnetic" id="burstLove" type="button">Send love</button>
+</div>
+<div aria-label="Love counters" class="hero__stats">
+<div>
+<strong data-count="12">0</strong>
+<span>beautiful photos</span>
+</div>
+<div>
+<strong data-count="100">0</strong>
+<span>percent loved</span>
+</div>
+<div>
+<strong data-count="365">0</strong>
+<span>days appreciated</span>
+</div>
+</div>
+</div>
+<div aria-label="Animated photo stack" class="hero__visual reveal">
+<div class="photo-stack" id="photoStack">
+<figure class="stack-card is-active" style="--rotate:-5deg; --shift:0px; --z:7">
+<img alt="Parents smiling on a vintage tram platform" data-photo-index="7" src="assets/photo-08.jpg"/>
+<figcaption>Tram adventure</figcaption>
+</figure>
+<figure class="stack-card" style="--rotate:4deg; --shift:22px; --z:6">
+<img alt="Mother smiling on a purple scooter at night" data-photo-index="8" src="assets/photo-09.jpg"/>
+<figcaption>Night ride smile</figcaption>
+</figure>
+<figure class="stack-card" style="--rotate:-1deg; --shift:44px; --z:5">
+<img alt="Couple standing near the rocks and ocean" data-photo-index="9" src="assets/photo-10.jpg"/>
+<figcaption>Sea breeze together</figcaption>
+</figure>
+</div>
+<div class="hero__note glass-card">
+<span>Today’s message</span>
+<p>Mum, you make ordinary days feel safe, warm, and unforgettable.</p>
+</div>
+</div>
+</section>
+<section aria-label="Scrolling appreciation text" class="marquee">
+<div class="marquee__track">
+<span>Thank you for everything</span>
+<span>Happy Mother’s Day</span>
+<span>We love you</span>
+<span>You are our home</span>
+<span>Forever grateful</span>
+<span>Thank you for everything</span>
+<span>Happy Mother’s Day</span>
+<span>We love you</span>
+</div>
+</section>
+<section class="section mom-orbit-section" data-section="momOrbit" id="mom-orbit">
+<div class="section-heading reveal">
+<p class="eyebrow">3D Memory Orbit</p>
+<h2>Mum at the centre. Every memory moving around her.</h2>
+<p>A cinematic 3D-style visual built into the site so it feels more like a magical scene than a normal page section.</p>
+</div>
+<div class="mom-orbit-shell reveal">
+<canvas aria-hidden="true" class="glsl-canvas glsl-canvas--orbit" data-glsl-mode="1" data-glsl-shader=""></canvas>
+<div aria-hidden="true" class="mom-orbit-shell__glow"></div>
+<div aria-hidden="true" class="mom-orbit-beams"></div>
+<div aria-hidden="true" class="mom-orbit-trails" id="momOrbitTrails"></div>
+<video autoplay="" class="mom-orbit-video" loop="" muted="" playsinline="" poster="assets/mom-orbit-poster.jpg" preload="metadata">
+<source src="assets/mom-orbit-cinema.mp4" type="video/mp4"/>
+</video>
+<div class="mom-orbit-badge">MOM • 3D MEMORY ORBIT</div>
+</div>
+</section>
+<section class="section photo-epic-section" data-section="photoMagic" id="shader-realm">
+<div class="photo-epic-card reveal">
+<div aria-hidden="true" class="photo-epic-vignette"></div>
+<div aria-hidden="true" class="photo-epic-heart">
+<span class="photo-epic-heart__glow"></span>
+<span class="photo-epic-heart__core"></span>
+</div>
+<div aria-hidden="true" class="photo-epic-rings">
+<span></span><span></span><span></span>
+</div>
+<div aria-label="Floating photo constellation" class="photo-constellation" id="photoConstellation"></div>
+</div>
+</section>
+<section class="section memories" data-section="memories" id="memories">
+<div class="section-heading reveal">
+<p class="eyebrow">Interactive memories</p>
+<h2>Seven moments, one beautiful story.</h2>
+<p>Tap each memory card to reveal a message. The cards react to your mouse, touch, scroll, and keyboard.</p>
+</div>
+<div aria-label="Interactive memory cards" class="memory-grid" id="memoryGrid"></div>
+</section>
+<section class="section timeline" data-section="timeline" id="timeline">
+<div class="timeline__panel reveal">
+<p class="eyebrow">A small timeline</p>
+<h2>From trips to celebrations, every photo holds a feeling.</h2>
+<p id="timelineText">Choose a moment to let the page glow around that memory.</p>
+<div aria-label="Choose a memory" class="timeline__buttons" id="timelineButtons"></div>
+</div>
+<div class="timeline__image reveal">
+<img alt="Selected family memory" id="timelineImage" src="assets/photo-03.jpg"/>
+<div class="timeline__caption" id="timelineCaption">Sydney smiles</div>
+</div>
+</section>
+<section class="section gallery" data-section="gallery" id="gallery">
+<div class="section-heading reveal">
+<p class="eyebrow">Gallery</p>
+<h2>A photo wall that feels alive.</h2>
+<p>Click a photo to open it. Use the arrow keys, swipe, or the buttons to move through the gallery.</p>
+</div>
+<div class="gallery-toolbar reveal">
+<button class="pill magnetic is-selected" data-filter="all" type="button">All</button>
+<button class="pill magnetic" data-filter="harbour" type="button">Harbour</button>
+<button class="pill magnetic" data-filter="family" type="button">Family</button>
+<button class="pill magnetic" data-filter="celebration" type="button">Celebration</button>
+<button class="pill magnetic" data-filter="coast" type="button">Coast</button>
+</div>
+<div class="gallery-grid reveal" id="galleryGrid"></div>
+</section>
+<section class="section love-lab" data-section="loveLab" id="love-lab">
+<div class="section-heading reveal">
+<p class="eyebrow">Tiny interactions</p>
+<h2>Little details, just for Mum.</h2>
+</div>
+<div class="lab-grid">
+<article class="lab-card reveal">
+<div class="lab-card__icon">✧</div>
+<h3>Love meter</h3>
+<p>Drag it to the end. It only has one correct answer.</p>
+<label class="range-wrap" for="loveRange">
+<input id="loveRange" max="100" min="0" type="range" value="68"/>
+<span id="loveRangeValue">68%</span>
+</label>
+<p class="lab-card__result" id="loveMeterText">Already overflowing.</p>
+</article>
+<article class="lab-card reveal">
+<div class="lab-card__icon">♡</div>
+<h3>Hold to send a hug</h3>
+<p>Press and hold the button until the ring fills.</p>
+<button class="hold-button magnetic" id="holdButton" type="button">
+<span class="hold-button__ring"></span>
+<span class="hold-button__text">Hold</span>
+</button>
+<p class="lab-card__result" id="holdResult">Waiting for a hug...</p>
+</article>
+<article class="lab-card scratch-card reveal">
+<div class="lab-card__icon">✿</div>
+<h3>Scratch note</h3>
+<p>Scratch over the card to reveal the hidden message.</p>
+<div class="scratch-wrap">
+<p>Mum, you are loved more than words can properly explain.</p>
+<canvas aria-label="Scratch to reveal message" height="250" id="scratchCanvas" width="520"></canvas>
+</div>
+</article>
+</div>
+</section>
+<section class="section letter" data-section="letter" id="letter">
+<div class="letter-card reveal">
+<div class="letter-card__stamp">Mum</div>
+<p class="eyebrow">A letter</p>
+<h2>Dear Mum,</h2>
+<div aria-live="polite" class="letter-text" id="typedLetter"></div>
+<button class="btn btn--primary magnetic" id="replayLetter" type="button">Replay letter</button>
+</div>
+</section>
+<section class="section cinematic cinematic--film" data-section="cinematic" id="cinematic">
+<div class="section-heading reveal">
+<p class="eyebrow">Photo film strip</p>
+<h2>A small Mother’s Day film made from favourite moments.</h2>
+<p>Press play to let the photos glide by like a soft film strip, with a blurred glow behind each memory.</p>
+</div>
+<div class="cinematic-stage reveal" id="cinematicStage">
+<div aria-hidden="true" class="cinematic-stage__bg" id="cinematicBackdrop"></div>
+<div aria-hidden="true" class="cinematic-stage__glow"></div>
+<figure class="cinematic-frame">
+<img alt="Cinematic memory" id="cinematicImage" src="assets/photo-08.jpg"/>
+<figcaption>
+<span id="cinematicTitle">Tram adventure</span>
+<strong id="cinematicCaption">A playful moment beside the tram, smiling through one of those family days that instantly becomes a memory.</strong>
+</figcaption>
+</figure>
+<div aria-label="Cinematic film strip thumbnails" class="cinematic-strip" id="cinematicStrip"></div>
+<div aria-label="Cinematic slideshow controls" class="cinematic-controls">
+<button class="pill magnetic" id="cinematicPrev" type="button">Previous</button>
+<button class="btn btn--primary magnetic" id="cinematicPlay" type="button">Play slideshow</button>
+<button class="pill magnetic" id="cinematicNext" type="button">Next</button>
+</div>
+</div>
+</section>
+<section class="section mum-museum" data-section="museum" id="mum-museum">
+<div class="section-heading reveal">
+<p class="eyebrow">Mum museum</p>
+<h2>A little museum for everything she is.</h2>
+<p>Each exhibit opens like a glowing display case with a different part of Mum’s love.</p>
+</div>
+<div aria-label="Mum museum exhibits" class="museum-grid reveal" id="museumGrid"></div>
+</section>
+<section class="section infinity-love" data-section="magic" id="magic">
+<div class="infinity-card reveal">
+<div class="infinity-copy">
+<p class="eyebrow">Infinite for Mum</p>
+<h2>Some people deserve more than one day. Mum deserves forever.</h2>
+<p id="infinityText">Infinite love. Infinite patience. Infinite care.</p>
+<div aria-label="Qualities that feel endless" class="infinity-chip-grid">
+<span class="infinity-chip">Infinite love</span>
+<span class="infinity-chip">Infinite patience</span>
+<span class="infinity-chip">Infinite strength</span>
+<span class="infinity-chip">Infinite warmth</span>
+</div>
+</div>
+<div aria-hidden="true" class="infinity-visual">
+<object aria-hidden="true" class="mythic-visual infinity-portal-asset" data="assets/aurora-infinity-portal.svg" tabindex="-1" type="image/svg+xml"></object>
+<div class="infinity-glow"></div>
+<div class="infinity-symbol">∞</div>
+<div class="infinity-orbit infinity-orbit--one"></div>
+<div class="infinity-orbit infinity-orbit--two"></div>
+<div class="infinity-stars"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+</div>
+</section>
+<section class="section open-when" data-section="openWhen" id="open-when">
+<div class="section-heading reveal">
+<p class="eyebrow">Open when...</p>
+<h2>Little cards for the moments Mum needs a smile.</h2>
+</div>
+<div aria-label="Open when message cards" class="open-card-grid reveal" id="openWhenGrid"></div>
+</section>
+<section class="section bouquet bouquet--living" data-section="bouquet" id="bouquet">
+<div aria-hidden="true" class="bouquet-atmosphere"><span></span><span></span><span></span></div>
+<div class="bouquet-layout">
+<div class="bouquet-copy reveal">
+<p class="eyebrow">Living bouquet</p>
+<h2>Watch the bouquet bloom for Mum.</h2>
+<p>Each flower grows upward from the vase and blooms into a little thank-you. The full bouquet becomes a final visual gift.</p>
+<div aria-label="Choose flowers" class="bouquet-actions" id="bouquetActions"></div>
+</div>
+<div aria-live="polite" class="bouquet-vase reveal" id="bouquetVase">
+<div aria-hidden="true" class="vase-glow"></div>
+<div aria-hidden="true" class="vase"></div>
+<p id="bouquetMessage">Choose a flower to begin.</p>
+</div>
+</div>
+</section>
+
+
+<section class="section because" data-section="because" id="because">
+<div class="because-card reveal">
+<p class="eyebrow">Because of you...</p>
+<h2>Because of you, so much feels possible.</h2>
+<div class="because-lines" id="becauseLines"></div>
+</div>
+</section>
+<section class="section final-gift" data-section="gift" id="final-gift">
+<div class="gift-card reveal">
+<p class="eyebrow">Digital gift box</p>
+<h2>One final surprise.</h2>
+<button aria-label="Open the final gift box" class="gift-box magnetic" id="giftBox" type="button">
+<span class="gift-box__lid"></span>
+<span class="gift-box__bow"></span>
+<span class="gift-box__body"></span>
+</button>
+<p class="gift-message" id="giftMessage">Tap the gift box to open it.</p>
+</div>
+</section>
+<section class="section reasons" data-section="reasons" id="reasons">
+<div class="section-heading reveal">
+<p class="eyebrow">Reasons</p>
+<h2>A few of the many reasons we love you.</h2>
+</div>
+<div aria-label="Interactive reasons wheel" class="reason-wheel reveal" id="reasonWheel">
+<button class="wheel-center magnetic" id="spinReasons" type="button">Spin</button>
+</div>
+<p class="reason-output reveal" id="reasonOutput">Press spin to reveal one reason.</p>
+</section>
+<section class="section memory-universe" data-section="universe" id="memory-universe">
+<div class="section-heading reveal">
+<p class="eyebrow">Mum’s Memory World</p>
+<h2>Mum, you are the heart of every memory.</h2>
+<p>Tap the glowing stars. Each one opens a photo, a memory, a thank-you message, or a tiny surprise.</p>
+</div>
+<div class="universe-shell reveal">
+<div aria-label="Clickable memory universe" class="universe-stage" id="universeStage">
+<div aria-hidden="true" class="universe-nebula"></div>
+<svg aria-hidden="true" class="universe-orbits" viewbox="0 0 100 100">
+<circle cx="50" cy="50" r="18"></circle>
+<circle cx="50" cy="50" r="31"></circle>
+<circle cx="50" cy="50" r="43"></circle>
+</svg>
+<button class="universe-sun magnetic" id="universeSun" type="button">
+<span>Mum</span>
+<small>centre of everything</small>
+</button>
+<div class="universe-stars" id="universeStars"></div>
+</div>
+<article class="universe-panel" id="universePanel">
+<p class="eyebrow">Choose a star</p>
+<h3>Every star holds something special.</h3>
+<p>Click a glowing heart to open a memory made for Mum.</p>
+</article>
+</div>
+</section>
+<section class="section photo-orbit" data-section="photoOrbit" id="photo-orbit">
+<div class="section-heading reveal">
+<p class="eyebrow">3D memory carousel</p>
+<h2>Spin the memories like a planet of photos.</h2>
+<p>Drag left or right, or use the buttons, to rotate the 3D photo orbit.</p>
+</div>
+<div class="photo-orbit-wrap reveal">
+<button aria-label="Previous photo orbit" class="orbit-nav orbit-nav--prev magnetic" id="orbitPrev" type="button">‹</button>
+<div aria-label="3D rotating memory photos" class="orbit-scene" id="photoOrbitScene"></div>
+<button aria-label="Next photo orbit" class="orbit-nav orbit-nav--next magnetic" id="orbitNext" type="button">›</button>
+</div>
+</section>
+
+<section class="section photo-galaxy" data-section="photoGalaxy" id="photo-galaxy">
+<div class="section-heading reveal">
+<p class="eyebrow">Photo Galaxy</p>
+<h2>Photos orbit around the heart of the family.</h2>
+<p>Tap an orbiting photo to bring it closer. The photos keep moving softly, like memories floating around Mum.</p>
+</div>
+<div class="photo-galaxy-layout reveal">
+<div aria-label="Photo galaxy with orbiting memories" class="photo-galaxy-stage" id="photoGalaxyStage">
+<div class="galaxy-core">
+<span>♡</span>
+<small>For Mum</small>
+</div>
+<div aria-hidden="true" class="galaxy-rings">
+<span></span><span></span><span></span>
+</div>
+<div class="galaxy-orbiters" id="photoGalaxyOrbiters"></div>
+</div>
+<article aria-live="polite" class="photo-galaxy-panel glass-card" id="photoGalaxyPanel">
+<p class="eyebrow">Choose a photo</p>
+<h3>Little planets of memory.</h3>
+<p>Each orbiting photo opens a bigger view with one short line.</p>
+</article>
+</div>
+</section>
+<section class="section aurora-portal" data-section="auroraPortal" id="aurora-portal">
+<div class="section-heading reveal">
+<p class="eyebrow">Aurora Infinity Portal</p>
+<h2>A glowing Mother’s Day portal of memories.</h2>
+<p>Tap the portal, then tap the orbiting gems to light up a memory for Mum.</p>
+</div>
+<div class="aurora-portal-grid reveal">
+<div aria-label="Interactive aurora infinity portal" class="aurora-stage" id="auroraStage">
+<div aria-hidden="true" class="aurora-bg"></div>
+<div aria-hidden="true" class="aurora-ribbons"><span></span><span></span><span></span><span></span></div>
+<button aria-label="Activate the aurora portal" class="aurora-core magnetic" id="auroraCore" type="button">
+<span class="aurora-core__infinity">∞</span>
+<span class="aurora-core__heart">♡</span>
+<small>Tap</small>
+</button>
+<div aria-hidden="true" class="aurora-gems" id="auroraGems"></div>
+<div aria-hidden="true" class="aurora-particles" id="auroraParticles"></div>
+</div>
+<article aria-live="polite" class="aurora-panel glass-card" id="auroraPanel">
+<p class="eyebrow">Portal memory</p>
+<h3>Infinite love, tiny glowing moments.</h3>
+<p>Tap the centre to awaken the aurora.</p>
+</article>
+</div>
+</section>
+<section class="section flower-garden flower-garden--living" data-section="flowerGarden" id="flower-garden">
+<div class="section-heading reveal">
+<p class="eyebrow">Animated Flower Garden</p>
+<h2>A garden that blooms as you arrive.</h2>
+<p>Mostly visual, with only a few tiny words growing out of the flowers.</p>
+</div>
+<div class="flower-garden-card living-garden-card reveal" id="livingGardenCard">
+<object aria-hidden="true" class="mythic-visual flower-orb-asset" data="assets/living-flower-orb.svg" tabindex="-1" type="image/svg+xml"></object>
+<div aria-hidden="true" class="garden-sky">
+<span class="garden-sun"></span>
+<span class="garden-aurora garden-aurora--one"></span>
+<span class="garden-aurora garden-aurora--two"></span>
+<span class="garden-cloud garden-cloud--one"></span>
+<span class="garden-cloud garden-cloud--two"></span>
+</div>
+<div aria-hidden="true" class="garden-fireflies" id="gardenFireflies"></div>
+<div aria-hidden="true" class="garden-butterflies" id="gardenButterflies"></div>
+<div aria-hidden="true" class="garden-ground"></div>
+<div aria-label="Animated flower garden" class="flower-bed flower-bed--living" id="flowerBed"></div>
+<button class="garden-rain magnetic" id="gardenRain" type="button">Make it bloom again</button>
+</div>
+</section>
+<section class="section magic-letter" data-section="magicLetter" id="magic-letter">
+<div class="magic-letter-grid">
+<div class="magic-letter-copy reveal">
+<p class="eyebrow">Glowing handwritten letter</p>
+<h2>A message that writes itself in light.</h2>
+<p>Press replay and watch the message appear like glowing ink on paper.</p>
+<button class="btn btn--primary magnetic" id="replayMagicLetter" type="button">Replay glowing letter</button>
+</div>
+<div class="handwritten-paper reveal">
+<div aria-hidden="true" class="paper-shine"></div>
+<p aria-live="polite" id="magicInkText"></p>
+</div>
+</div>
+</section>
+<section class="section heart-constellation" data-section="constellation" id="heart-constellation">
+<div class="section-heading reveal">
+<p class="eyebrow">Heart constellation</p>
+<h2>Connect the hearts to light up the sky.</h2>
+<p>Tap the hearts in order. When they connect, they reveal the message hidden in the stars.</p>
+</div>
+<div class="constellation-board reveal" id="constellationBoard">
+<svg aria-hidden="true" id="constellationSvg" viewbox="0 0 100 60"></svg>
+<div class="constellation-nodes" id="constellationNodes"></div>
+<p class="constellation-message" id="constellationMessage">Start with the first glowing heart.</p>
+</div>
+</section>
+<section class="section scrapbook" data-section="scrapbook" id="scrapbook">
+<div class="section-heading reveal">
+<p class="eyebrow">Digital scrapbook</p>
+<h2>Flip through a little book of love.</h2>
+<p>Each page is a small piece of the story: message, photos, memories, thanks, and a final surprise.</p>
+</div>
+<div class="scrapbook-stage reveal">
+<button class="scrapbook-nav magnetic" id="scrapbookPrev" type="button">Previous page</button>
+<article aria-live="polite" class="scrapbook-book" id="scrapbookBook"></article>
+<button class="scrapbook-nav magnetic" id="scrapbookNext" type="button">Next page</button>
+</div>
+<p class="scrapbook-count" id="scrapbookCount">Page 1 of 5</p>
+</section>
+<section class="section hold-reveal" data-section="holdReveal" id="hold-reveal">
+<div class="hold-reveal-card reveal">
+<p class="eyebrow">Hold to reveal</p>
+<h2>Hold the glowing heart and let the flowers bloom.</h2>
+<p>Keep holding until the circle fills. The message unlocks only when the bloom is complete.</p>
+<button class="bloom-hold magnetic" id="bloomHoldButton" type="button">
+<span class="bloom-hold__progress"></span>
+<span class="bloom-hold__flower">✿</span>
+<strong>Hold for Mum</strong>
+</button>
+<p class="bloom-result" id="bloomResult">Waiting for the bloom...</p>
+</div>
+</section>
+<section class="section flower-show" data-section="flowerShow" id="flower-show">
+<div class="flower-show-card reveal">
+<p class="eyebrow">Flower firework show</p>
+<h2>A final sky full of flowers.</h2>
+<p>Launch a soft flower firework show with hearts, petals, and glowing bursts.</p>
+<button class="btn btn--primary magnetic" id="launchFlowerShow" type="button">Launch flower fireworks</button>
+</div>
+</section>
+<section class="section mum-awards" data-section="awards" id="mum-awards">
+<div class="section-heading reveal">
+<p class="eyebrow">Mum Awards</p>
+<h2>The only awards ceremony that actually matters.</h2>
+<p>Tap an award to reveal the reason Mum wins it every single year.</p>
+</div>
+<div aria-label="Mother's Day awards" class="awards-grid reveal" id="awardsGrid"></div>
+</section>
+<section class="section secret-unlock" data-section="secret" id="secret-unlock">
+<div class="secret-card reveal">
+<p class="eyebrow">Secret unlock</p>
+<h2>Find the hidden hearts around the website.</h2>
+<p id="secretProgress">0 of 5 secret hearts found.</p>
+<div class="secret-vault" id="secretVault">
+<span>🔒</span>
+<h3>Secret message locked</h3>
+<p>Find every tiny hidden heart to unlock the message saved just for Mum.</p>
+</div>
+</div>
+</section>
+<section class="section memory-room" data-section="memoryRoom" id="memory-room">
+<div class="section-heading reveal">
+<p class="eyebrow">3D Memory Room</p>
+<h2>A room built from memories, light, and little surprises.</h2>
+<p>Tap the objects in the room. Each one opens a visual memory: a frame, a letter, flowers, a gift, or the stars outside the window.</p>
+</div>
+<div class="memory-room-layout reveal">
+<div aria-label="Interactive 3D memory room" class="memory-room-scene" id="memoryRoomScene">
+<div class="room-back-wall"></div>
+<div class="room-side-wall"></div>
+<div class="room-floor"></div>
+<div class="room-window-glow"></div>
+<button aria-label="Open wall frame" class="room-object room-object--frame magnetic" data-room-index="0" type="button">
+<span>Frame</span>
+</button>
+<button aria-label="Look through the star window" class="room-object room-object--window magnetic" data-room-index="1" type="button">
+<span>Stars</span>
+</button>
+<button aria-label="Open flowers on the table" class="room-object room-object--flowers magnetic" data-room-index="2" type="button">
+<span>Flowers</span>
+</button>
+<button aria-label="Open letter on the desk" class="room-object room-object--letter magnetic" data-room-index="3" type="button">
+<span>Letter</span>
+</button>
+<button aria-label="Open gift in the room" class="room-object room-object--gift magnetic" data-room-index="4" type="button">
+<span>Gift</span>
+</button>
+</div>
+<article aria-live="polite" class="memory-room-panel glass-card" id="memoryRoomPanel">
+<p class="eyebrow">Memory Room</p>
+<h3>Pick an object in the room.</h3>
+<p>Each object reveals a small visual memory with just a few words.</p>
+</article>
+</div>
+</section>
+<section class="section memory-constellation-blast" data-section="memoryConstellationBlast" id="memory-constellation-blast">
+<div class="memory-constellation-shell reveal">
+<div aria-label="Memory constellation explosion" class="memory-constellation-stage" id="memoryConstellationStage">
+<div aria-hidden="true" class="memory-constellation-backdrop"></div>
+<div aria-hidden="true" class="memory-constellation-rings">
+<span></span><span></span><span></span>
+</div>
+<div aria-hidden="true" class="memory-constellation-heart"></div>
+<div aria-hidden="true" class="memory-constellation-stars" id="memoryConstellationStars"></div>
+<svg aria-hidden="true" class="memory-constellation-svg" id="memoryConstellationSvg"></svg>
+<div class="memory-constellation-cloud" id="memoryConstellationCloud"></div>
+<button aria-label="Trigger the memory constellation" class="memory-constellation-trigger magnetic" id="memoryConstellationTrigger" type="button">
+<span class="memory-constellation-trigger__ring"></span>
+<span class="memory-constellation-trigger__core"></span>
+</button>
+</div>
+</div>
+</section>
+
+<section class="section finale finale--sky" data-section="finale" id="finale">
+<div aria-hidden="true" class="finale-sky celestial-final-sky">
+<div class="celestial-aurora celestial-aurora--one"></div>
+<div class="celestial-aurora celestial-aurora--two"></div>
+<div class="celestial-moon"></div>
+<div class="celestial-comet"></div>
+<div class="celestial-stars" id="celestialStars"></div>
+<div class="celestial-constellation" id="celestialConstellation"></div>
+<div class="finale-cloud finale-cloud--1"></div>
+<div class="finale-cloud finale-cloud--2"></div>
+<div class="finale-cloud finale-cloud--3"></div>
+<div class="finale-floats" id="finaleFloats"></div>
+</div>
+<div class="finale__inner reveal">
+<p class="eyebrow">Celestial final sky</p>
+<h2>Happy Mother’s Day, Mum.</h2>
+<p>Everything beautiful, warm, and calm in this page is here for you.</p>
+<button class="btn btn--primary magnetic" id="finalConfetti" type="button">Let the sky bloom</button>
+</div>
+</section>
+</main>
+<dialog aria-label="Photo viewer" class="lightbox" id="lightbox">
+<button aria-label="Close photo viewer" class="lightbox__close magnetic" id="closeLightbox" type="button">×</button>
+<button aria-label="Previous photo" class="lightbox__nav lightbox__nav--prev magnetic" id="prevPhoto" type="button">‹</button>
+<div class="lightbox__content">
+<figure class="lightbox__figure">
+<img alt="Selected memory" id="lightboxImage" src="assets/photo-01.jpg"/>
+<figcaption>
+<strong id="lightboxTitle">Memory</strong>
+<span id="lightboxCaption">Memory</span>
+</figcaption>
+</figure>
+<div aria-label="Photo thumbnails" class="lightbox__thumbs" id="lightboxThumbs"></div>
+</div>
+<button aria-label="Next photo" class="lightbox__nav lightbox__nav--next magnetic" id="nextPhoto" type="button">›</button>
+</dialog>
+<div aria-live="polite" class="toast" id="toast" role="status">Love sent.</div>
+<script defer="" src="shader-loader.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

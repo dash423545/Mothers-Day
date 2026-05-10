@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-label="Celestial heart shrine final scene animation">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#fff3ba" stop-opacity=".75"/><stop offset=".35" stop-color="#ff9ac0" stop-opacity=".32"/><stop offset=".75" stop-color="#936fff" stop-opacity=".24"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8c8"/><stop offset=".45" stop-color="#ffd46f"/><stop offset="1" stop-color="#ff6ba7"/></linearGradient>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="760" fill="transparent"/>
+  <rect width="1200" height="760" fill="url(#sky)"><animate attributeName="opacity" values=".5;.85;.5" dur="9s" repeatCount="indefinite"/></rect>
+  <circle cx="960" cy="135" r="55" fill="#fff7c2" opacity=".9" filter="url(#glow)"><animate attributeName="r" values="45;62;45" dur="8s" repeatCount="indefinite"/></circle>
+  <path d="M120 565 C330 480 560 635 760 515 S1080 460 1160 590" fill="none" stroke="#fff" stroke-width="28" opacity=".13" stroke-linecap="round"/>
+  <g filter="url(#glow)" transform="translate(600 410)">
+    <path d="M0 155 C-135 70 -210 -10 -185 -92 C-165 -160 -75 -160 0 -70 C75 -160 165 -160 185 -92 C210 -10 135 70 0 155Z" fill="url(#gold)" opacity=".88"><animateTransform attributeName="transform" type="scale" values=".96;1.04;.96" dur="5s" repeatCount="indefinite"/></path>
+    <ellipse cx="0" cy="190" rx="210" ry="36" fill="#ffd890" opacity=".23"/>
+    <path d="M-180 220 L180 220 L120 310 L-120 310Z" fill="#fff0c2" opacity=".24"/>
+  </g>
+  <g filter="url(#glow)">
+    <path d="M80 230 C190 170 260 165 360 220" stroke="#fff6c8" stroke-width="3" fill="none" opacity=".52" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-220" dur="12s" repeatCount="indefinite"/></path>
+    <path d="M760 240 C870 160 970 180 1088 250" stroke="#fff6c8" stroke-width="3" fill="none" opacity=".47" stroke-dasharray="10 12"><animate attributeName="stroke-dashoffset" values="0;-220" dur="14s" repeatCount="indefinite"/></path>
+    <circle cx="150" cy="226" r="5" fill="#fff"/><circle cx="255" cy="184" r="4" fill="#fff"/><circle cx="350" cy="218" r="5" fill="#fff"/>
+    <circle cx="792" cy="224" r="5" fill="#fff"/><circle cx="950" cy="186" r="4" fill="#fff"/><circle cx="1080" cy="248" r="5" fill="#fff"/>
+  </g>
+  <g filter="url(#glow)" opacity=".85">
+    <path d="M210 700 L230 650 L250 700Z" fill="#ffd890"><animateTransform attributeName="transform" type="translate" values="0 0;0 -160;0 0" dur="9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M880 710 L900 660 L920 710Z" fill="#ffc2d8"><animateTransform attributeName="transform" type="translate" values="0 0;0 -170;0 0" dur="10s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="10s" repeatCount="indefinite"/></path>
+  </g>
+</svg>
